@@ -1,0 +1,79 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Générer un nombre de questions</title>
+        <style>
+            body {
+            background-color: #a2beb2; /* vert clair */
+            }
+            .mon-image {
+                position: absolute;   /* retire l'élément du flux normal */
+                top: 10px;           /* distance du haut de la fenêtre */
+                right: 10px;        /* distance de la droite de la fenêtre */
+                width: 150px;        /* taille en pixels */
+                height: 150px;       /* taille en pixels */
+                /* optionnel : pour garder le format original */
+                object-fit: cover;
+            }
+        </style>
+    </head>
+    <body>
+        combien consomme ma maison ?
+        <br>
+        <br>
+        <h2>nombres appareils</h2>
+
+        <form>
+        <label for="nbQuestions">Nombre d'appareils :</label>
+        <input type="number" id="nbQuestions" min="1" max="20" value="5">
+        <button type="button" onclick="genererappareil()">Générer</button>
+        </form>
+
+        <div id="container"></div>
+        <button type="button" onclick="calculer()">Calculer</button>
+        <p id="resultat"></p>
+        <script>
+        function genererappareil() {
+        const nb = parseInt(document.getElementById('nbQuestions').value, 10);
+        const container = document.getElementById('container');
+        container.innerHTML = '';
+
+        for (let i = 1; i <= nb; i++) {
+            const q = document.createElement('div');
+            //q.innerHTML = `<strong>appareil ${i} :</strong> <input type="text" name="q${i}"> Watts : <input type="number" name="w${i}" min="0"> Durée par jour (heures) : <input type="number" name="h${i}" min="0" max="24" step="0.1">`;
+            content = '<select id="mon-select" name="q${i}">';
+            content += '<option value="">-- Veuillez choisir ou saisir --</option>';
+            content += '<option value="chien">Chien</option>';
+            content += '<option value="chat">Chat</option>';
+            content += '</select>';
+            content += ' Watts : <input type="number" name="w${i}" min="0"> Durée par jour (heures) : <input type="number" name="h${i}" min="0" max="24" step="0.1">';
+            q.innerHTML = content;
+            container.appendChild(q);
+        }
+        }function calculer() {
+        const lignes = document.getElementById('container').children;
+        let total = 0;
+
+        for (let i = 1; i <= lignes.length; i++) {
+            const watts = Number(document.querySelector(`[name="w${i}"]`).value);
+            const heures = Number(document.querySelector(`[name="h${i}"]`).value);
+            total += watts * heures / 1000;
+        }
+
+            const prix = 0.2001; // prix d'un kWh en euros
+        const mois = total * 30;
+
+        document.getElementById('resultat').textContent =
+            `Consommation : ${total.toFixed(2)} kWh par jour, soit ${mois.toFixed(1)} kWh par mois. Coût : ${(mois * prix).toFixed(2)} € par mois.`;
+        }
+        </script>
+
+</h1>
+<img src="https://www.mapetiteenergie.com/wp-content/uploads/2020/06/mint-energie-fournisseur.png" alt="Petite image" class="mon-image"/>
+
+
+</body>
+</html>
